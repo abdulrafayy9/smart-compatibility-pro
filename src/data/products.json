@@ -51,7 +51,9 @@
     "hub": "Amazon Alexa",
     "brand": "Aqara",
     "connection": "Zigbee/Matter",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Set up the hub in the Aqara Home app first, connected to a 2.4GHz WiFi network, then enable the Aqara skill in the Alexa app to link your account.",
+    "limitation": "The Hub M2 only works on 2.4GHz WiFi, not 5GHz, and it's built exclusively for Aqara-branded Zigbee accessories — it won't bridge Zigbee devices from other brands."
   },
   {
     "slug": "nanoleaf-shapes-google-nest-hub",
@@ -83,7 +85,9 @@
     "hub": "Apple Home",
     "brand": "Arlo",
     "connection": "WiFi/SmartHub",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Connect the camera to an Arlo SmartHub or Base Station first (not directly to your WiFi router), then scan the HomeKit setup code in the Apple Home app.",
+    "limitation": "Apple Home won't work if the camera connects directly to WiFi — a compatible Arlo SmartHub or Base Station is required as a bridge, and some advanced features like activity zones still require the Arlo app."
   },
   {
     "slug": "lifx-smart-bulb-apple-homekit",
@@ -119,7 +123,9 @@
     "hub": "Amazon Alexa",
     "brand": "Schlage",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Enable the Schlage skill in the Alexa app through your Schlage Home account.",
+    "limitation": "Alexa can lock the door and check status by default, but voice unlocking has to be turned on separately in the Alexa app — it's off by default for security."
   },
   {
     "slug": "lutron-caseta-dimmer-apple-homekit",
@@ -135,7 +141,9 @@
     "hub": "Google Home",
     "brand": "Wyze",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Link your Wyze account in the Google Home app under 'Works with Google,' then add the camera to a room.",
+    "limitation": "Multiple Cam v4 owners report the camera showing as 'unavailable' in Google Home even after a successful link — a known, ongoing issue specific to this model. Even when working, Google Home only supports live view, not recorded clips, pan/tilt/zoom, or motion alerts."
   },
   {
     "slug": "eufy-security-camera-apple-homekit",
@@ -151,7 +159,9 @@
     "hub": "Apple Home",
     "brand": "Yale",
     "connection": "Matter/Thread",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Connects to Apple Home over Bluetooth by default — no hub needed for in-home control. The Matter module needed for full Matter support is sold separately.",
+    "limitation": "Standard Bluetooth connection won't work for remote/away-from-home control without an Apple Home Hub (HomePod mini or Apple TV). Full Matter functionality requires purchasing the separate Thread module."
   },
   {
     "slug": "switchbot-curtain-3-google-home",
@@ -249,7 +259,9 @@
     "hub": "Apple Home",
     "brand": "Level",
     "connection": "Bluetooth/Thread",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Add it directly in the Apple Home app via Bluetooth — Home Key setup happens automatically afterward, adding a digital key to your iPhone's Wallet.",
+    "limitation": "Requires an Apple Home Hub (HomePod mini or Apple TV) for remote/away-from-home access — without one, the lock only responds when you're within Bluetooth range."
   },
   {
     "slug": "eufy-video-doorbell-e340-amazon-alexa",
@@ -273,7 +285,9 @@
     "hub": "Google Home",
     "brand": "Ultraloq",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "In the Google Home app, link your Ultraloq account, then enable 'Unlock by voice' and set a 4-digit voice PIN for added security.",
+    "limitation": "This model has no Apple HomeKit support at all — if you ever add Apple devices to your smart home, this lock won't connect to Apple Home."
   },
   {
     "slug": "sengled-smart-bulb-amazon-echo",
@@ -305,7 +319,9 @@
     "hub": "Apple Home",
     "brand": "SwitchBot",
     "connection": "Matter (Bridges IR devices)",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "In the SwitchBot app, learn your IR devices using Smart Matching or Select Manually (not the learn-button method), enable cloud services, then add the Hub 2 to Apple Home as a Matter device.",
+    "limitation": "Only a limited number of IR devices can be exposed to Apple Home at once, and control is basic — most remotes only get on/off, with AC units getting cooling, heating, and temperature. Devices learned with the manual learn-button method don't appear in Apple Home at all."
   },
   {
     "slug": "govee-smart-plug-samsung-smartthings",
@@ -371,7 +387,9 @@
     "hub": "Google Home",
     "brand": "Yale",
     "connection": "WiFi/Bluetooth",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Add the lock as a linked device in the Google Home app using your Yale Access account.",
+    "limitation": "Lock/unlock commands through the Google Home app have been widely reported as unreliable — test this pairing carefully before relying on it as your primary way to control the lock."
   },
   {
     "slug": "aqara-presence-sensor-fp2-apple-homekit",
