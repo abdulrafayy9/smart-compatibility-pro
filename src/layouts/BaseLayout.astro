@@ -1,0 +1,79 @@
+---
+interface Props { title: string; description: string; path?: string; isHome?: boolean; }
+const { title, description, path = '/', isHome = false } = Astro.props;
+const SITE_NAME = 'DeviceCompat';
+const canonical = new URL(path, Astro.site).href;
+const siteSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: new URL('/', Astro.site).href,
+});
+const nav = [
+  ['Apple Home', '/hubs/apple-home/'],
+  ['Google Home', '/hubs/google-home/'],
+  ['Alexa', '/hubs/amazon-alexa/'],
+  ['SmartThings', '/hubs/samsung-smartthings/'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {isHome && <script type="application/ld+json" set:html={siteSchema} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand" aria-label="DeviceCompat home">
+  <img src="/logo.png" alt="DeviceCompat" height="34" style="height:34px;width:auto;" />
+</a>
+      <nav aria-label="Browse by hub">
+        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div>© {new Date().getFullYear()} DeviceCompat</div>
+      <div><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { --blue:#2563eb; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  [hidden] { display:none !important; }
+  a { color:var(--blue); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  .site-header { max-width:960px; margin:0 auto; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:1.25rem; letter-spacing:-0.02em; }
+  .brand b { color:var(--blue); }
+  .site-header nav { display:flex; gap:6px; flex-wrap:wrap; }
+  .site-header nav a { text-decoration:none; color:var(--muted); font-size:.9rem; font-weight:600; padding:6px 12px; border-radius:99px; }
+  .site-header nav a:hover { background:#eaf1ff; color:var(--blue); }
+  .site-footer { max-width:960px; margin:60px auto 0; padding:24px 20px 40px; text-align:center; font-size:13px; color:#94a3b8; border-top:1px solid var(--line); }
+  .site-footer a { color:#94a3b8; text-decoration:none; margin:0 6px; }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .dcard { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; text-decoration:none; color:inherit; transition:all .2s ease; }
+  .dcard:hover { border-color:var(--blue); transform:translateY(-2px); box-shadow:0 10px 15px -3px rgba(0,0,0,.08); }
+  .dcard .ico { width:40px; height:40px; border-radius:10px; background:#eaf1ff; display:grid; place-items:center; font-size:20px; margin-bottom:10px; }
+  .dcard .meta { font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--blue); }
+  .dcard h3 { margin:4px 0 0; font-size:1rem; line-height:1.35; }
+  .dcard .state { margin-top:10px; font-size:.8rem; font-weight:700; }
+  .state.yes { color:#16a34a; }
+  .state.no { color:#dc2626; }
+</style>

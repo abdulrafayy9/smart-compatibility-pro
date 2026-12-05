@@ -1,81 +1,85 @@
 ---
-const allData = import.meta.glob('../data/products.json', { eager: true });
-const productsData = Object.values(allData)[0] as any;
-const products = productsData.default || productsData || [];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeviceCard from '../components/DeviceCard.astro';
+import { toSlug } from '../lib/helpers';
 
-type ProductInfo = {
-  slug: string;
-  device: string;
-  hub: string;
-  brand: string;
-  connection: string;
-  is_compatible: boolean;
-};
+const all = import.meta.glob('../data/products.json', { eager: true });
+const data = Object.values(all)[0] as any;
+const products: any[] = data.default || data || [];
 
-function toSlug(str: string) {
-  return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-}
+const hubs = ['Apple Home', 'Google Home', 'Amazon Alexa', 'Samsung SmartThings'].map((name) => ({
+  name,
+  slug: toSlug(name),
+  count: products.filter((p) => p.hub === name).length,
+}));
+const brands = [...new Set(products.map((p) => p.brand))].sort();
+const popularSlugs = [
+  'ecobee-smart-thermostat-google-home',
+  'ecobee-enhanced-thermostat-amazon-alexa',
+  'wiz-smart-bulb-amazon-alexa',
+  'philips-hue-smart-bulb-apple-homekit',
+];
+const popular = products.filter((p) => popularSlugs.includes(p.slug));
 ---
+<BaseLayout
+  title="DeviceCompat — Smart Home Compatibility Checker"
+  description="Check whether your smart device works with Apple Home, Google Home, Alexa or SmartThings, with setup steps and the limitations the box doesn't mention."
+  path="/"
+  isHome
+>
+  <section class="hero wrap">
+    <h1>Will it work with your <span>smart home?</span></h1>
+    <p>Check any device against Apple Home, Google Home, Alexa and SmartThings, with the setup steps and gotchas the box doesn't mention.</p>
+    <input id="q" type="search" placeholder="Search a device or brand: Ecobee, Hue, Ring…" aria-label="Search devices" />
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content="Check whether your smart home devices work with Apple HomeKit, Google Home, Amazon Alexa, and Samsung SmartThings. Updated compatibility guide." />
-		<title>Smart Home Compatibility Checker | 2026 Guide</title>
-		<style>
-			body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 0; }
-			.container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
-			h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-			.subtitle { color: #64748b; font-size: 1.2rem; margin-bottom: 40px; }
-			.section-title { font-size: 1.3rem; font-weight: 700; margin: 48px 0 16px; }
-			.hub-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-			.hub-links a { background: white; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 99px; text-decoration: none; color: #1e293b; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease; }
-			.hub-links a:hover { border-color: #3b82f6; color: #3b82f6; }
-			.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-			.card { 
-				background: white; 
-				padding: 24px; 
-				border-radius: 12px; 
-				border: 1px solid #e2e8f0; 
-				transition: all 0.2s ease;
-			}
-			.card:hover { border-color: #3b82f6; transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-			.brand-tag { display: inline-block; color: #3b82f6; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; text-decoration: none; }
-			.brand-tag:hover { text-decoration: underline; }
-			.card-title { display: block; text-decoration: none; color: inherit; }
-			.card-title h2 { margin: 0; font-size: 1.1rem; line-height: 1.4; }
-			footer { margin-top: 60px; text-align: center; font-size: 13px; color: #94a3b8; }
-			footer a { color: #94a3b8; text-decoration: none; margin: 0 6px; }
-		</style>
-	</head>
-	<body>
-		<div class="container">
-			<h1>SmartCheck<span style="color: #3b82f6;">.</span></h1>
-			<p class="subtitle">The ultimate compatibility database for your smart home setup.</p>
+  <section class="wrap">
+    <h2>Pick your ecosystem</h2>
+    <div class="hub-grid">
+      {hubs.map((h) => (
+        <a class="hubcard" href={`/hubs/${h.slug}/`}><strong>{h.name}</strong><span>{h.count} devices checked</span></a>
+      ))}
+    </div>
+  </section>
 
-			<div class="section-title">Browse by hub</div>
-			<div class="hub-links">
-				<a href="/hubs/apple-home/">Apple Home</a>
-				<a href="/hubs/google-home/">Google Home</a>
-				<a href="/hubs/amazon-alexa/">Amazon Alexa</a>
-				<a href="/hubs/samsung-smartthings/">Samsung SmartThings</a>
-			</div>
-			
-			<div class="grid">
-				{products.map((item: ProductInfo) => (
-					<div class="card">
-						<a href={`/brands/${toSlug(item.brand)}/`} class="brand-tag">{item.brand}</a>
-						<a href={`/compatibility/${item.slug}/`} class="card-title">
-							<h2>Does {item.device} work with {item.hub}?</h2>
-						</a>
-					</div>
-				))}
-			</div>
+  <section class="wrap">
+    <h2>Most searched right now</h2>
+    <div class="card-grid">{popular.map((p) => <DeviceCard item={p} />)}</div>
+  </section>
 
-			<footer>
-				<a href="/">Home</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a>
-			</footer>
-		</div>
-	</body>
-</html>
+  <section class="wrap">
+    <h2>Browse by brand</h2>
+    <div class="pills">{brands.map((b) => <a href={`/brands/${toSlug(b)}/`}>{b}</a>)}</div>
+  </section>
+
+  <section class="wrap">
+    <h2>All {products.length} devices</h2>
+    <div class="card-grid">{products.map((p) => <DeviceCard item={p} />)}</div>
+  </section>
+
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('[data-search]');
+    q?.addEventListener('input', () => {
+      const t = q.value.trim().toLowerCase();
+      cards.forEach((c) => { c.hidden = t !== '' && !c.dataset.search!.includes(t); });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .hero { text-align:center; padding-top:36px; padding-bottom:24px; }
+  .hero h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; letter-spacing:-0.03em; font-weight:800; margin:0 0 12px; }
+  .hero h1 span { color:var(--blue); }
+  .hero p { color:var(--muted); font-size:1.1rem; max-width:620px; margin:0 auto 24px; }
+  #q { width:100%; max-width:520px; padding:14px 18px; border:1px solid var(--line); border-radius:99px; font-size:1rem; font-family:inherit; }
+  #q:focus { outline:2px solid var(--blue); border-color:transparent; }
+  h2 { font-size:1.2rem; margin:36px 0 14px; }
+  .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+  .hubcard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; text-decoration:none; color:var(--ink); display:flex; flex-direction:column; transition:all .2s ease; }
+  .hubcard:hover { border-color:var(--blue); }
+  .hubcard span { color:var(--muted); font-size:.85rem; }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .pills a { background:#fff; border:1px solid var(--line); border-radius:99px; padding:6px 14px; font-size:.85rem; font-weight:600; text-decoration:none; color:var(--ink); }
+  .pills a:hover { border-color:var(--blue); color:var(--blue); }
+</style>

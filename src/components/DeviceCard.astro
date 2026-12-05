@@ -1,0 +1,11 @@
+---
+import { categoryOf } from '../lib/helpers';
+const { item } = Astro.props;
+const cat = categoryOf(item.device);
+---
+<a class="dcard" href={`/compatibility/${item.slug}/`} data-search={`${item.device} ${item.brand} ${item.hub}`.toLowerCase()}>
+  <div class="ico" aria-hidden="true">{cat.icon}</div>
+  <div class="meta">{item.brand} · {cat.label}</div>
+  <h3>Does {item.device} work with {item.hub}?</h3>
+  <div class={`state ${item.is_compatible ? 'yes' : 'no'}`}>{item.is_compatible ? '✓ Works' : '✕ Not natively'}</div>
+</a>
