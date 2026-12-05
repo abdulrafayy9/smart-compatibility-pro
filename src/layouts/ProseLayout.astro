@@ -1,0 +1,20 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; description: string; path: string; heading: string; updated?: string; }
+const { title, description, path, heading, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description} path={path}>
+  <article class="wrap prose">
+    <h1>{heading}</h1>
+    {updated && <p class="updated">Last updated: {updated}</p>}
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 720px; padding-top: 24px; line-height: 1.75; }
+  h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .updated { color: #94a3b8; font-size: 14px; margin: 0 0 24px; }
+  .prose :global(h2) { font-size: 1.3rem; margin: 32px 0 8px; }
+  .prose :global(p) { margin: 0 0 16px; }
+</style>

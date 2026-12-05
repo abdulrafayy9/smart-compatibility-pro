@@ -43,7 +43,7 @@ const popular = products.filter((p) => popularSlugs.includes(p.slug));
   </section>
 
   <section class="wrap">
-    <h2>Most searched right now</h2>
+    <h2>Popular checks</h2>
     <div class="card-grid">{popular.map((p) => <DeviceCard item={p} />)}</div>
   </section>
 
