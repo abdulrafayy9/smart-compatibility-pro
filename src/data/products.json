@@ -6,8 +6,10 @@
     "brand": "Philips",
     "connection": "Zigbee/Matter",
     "is_compatible": true,
-    "setup_note": "Requires a separate Philips Hue Bridge. In the Hue app, go to Settings > Smart home & voice > Siri & Apple Home and follow the pairing steps.",
-    "limitation": "This won't connect to Apple Home without the Hue Bridge (sold separately, around $60) — the bulb alone can't pair directly."
+    "setup_note": "Two ways to connect: with a Hue Bridge (Hue app > Settings > Smart home & voice > Siri & Apple Home), or, for Matter-enabled bulbs only (Matter logo on the box), scan the bulb's Matter QR code in the Apple Home app.",
+    "limitation": "Older Zigbee-only Hue bulbs still need a Hue Bridge. Matter-enabled bulbs connect over Thread and need a Thread border router such as a HomePod mini or Apple TV 4K. Direct pairing also skips some features the Bridge supports, such as Apple's adaptive lighting.",
+    "via": "Hue Bridge (or a Thread border router)",
+    "last_checked": "December 2026"
   },
   {
     "slug": "ecobee-smart-thermostat-google-home",
@@ -17,7 +19,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "Link your Ecobee account as a 'Works with Google' service in the Google Home app, then sign in with your Ecobee credentials.",
-    "limitation": "Ecobee does not support Matter, so this is a cloud-based connection, not a local one. Your thermostat needs an active internet connection for Google Home control, and detailed energy reports stay in the Ecobee app only."
+    "limitation": "Ecobee does not support Matter, so this is a cloud-based connection, not a local one. Your thermostat needs an active internet connection for Google Home control, and detailed energy reports stay in the Ecobee app only.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "august-wifi-smart-lock-amazon-alexa",
@@ -35,7 +38,8 @@
     "connection": "WiFi/Matter",
     "is_compatible": true,
     "setup_note": "Pair the strip in the Govee Home app first, then use the in-app QR code to add it to SmartThings through Matter.",
-    "limitation": "Your router needs IPv6 enabled for Matter pairing to work. Music-sync and gradient effects only work in the Govee app — SmartThings control is limited to on/off, color, and brightness."
+    "limitation": "Your router needs IPv6 enabled for Matter pairing to work. Music-sync and gradient effects only work in the Govee app — SmartThings control is limited to on/off, color, and brightness.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "ring-video-doorbell-4-apple-homepod",
@@ -53,7 +57,8 @@
     "connection": "Zigbee/Matter",
     "is_compatible": true,
     "setup_note": "Set up the hub in the Aqara Home app first, connected to a 2.4GHz WiFi network, then enable the Aqara skill in the Alexa app to link your account.",
-    "limitation": "The Hub M2 only works on 2.4GHz WiFi, not 5GHz, and it's built exclusively for Aqara-branded Zigbee accessories — it won't bridge Zigbee devices from other brands."
+    "limitation": "The Hub M2 only works on 2.4GHz WiFi, not 5GHz, and it's built exclusively for Aqara-branded Zigbee accessories — it won't bridge Zigbee devices from other brands.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "nanoleaf-shapes-google-nest-hub",
@@ -87,7 +92,9 @@
     "connection": "WiFi/SmartHub",
     "is_compatible": true,
     "setup_note": "Connect the camera to an Arlo SmartHub or Base Station first (not directly to your WiFi router), then scan the HomeKit setup code in the Apple Home app.",
-    "limitation": "Apple Home won't work if the camera connects directly to WiFi — a compatible Arlo SmartHub or Base Station is required as a bridge, and some advanced features like activity zones still require the Arlo app."
+    "limitation": "Apple Home won't work if the camera connects directly to WiFi — a compatible Arlo SmartHub or Base Station is required as a bridge, and some advanced features like activity zones still require the Arlo app.",
+    "via": "Arlo SmartHub / Base Station",
+    "last_checked": "October 2026"
   },
   {
     "slug": "lifx-smart-bulb-apple-homekit",
@@ -105,7 +112,8 @@
     "connection": "WiFi",
     "is_compatible": false,
     "setup_note": "No setup is possible — Belkin discontinued this integration.",
-    "limitation": "Belkin shut down all Wemo cloud services, including Google Home and Alexa integration, on January 31, 2026. This plug can no longer be controlled through Google Home. Only a small number of newer Thread/HomeKit Wemo models remain supported, and this isn't one of them."
+    "limitation": "Belkin shut down all Wemo cloud services, including Google Home and Alexa integration, on January 31, 2026. This plug can no longer be controlled through Google Home. Only a small number of newer Thread/HomeKit Wemo models remain supported, and this isn't one of them.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "wiz-smart-bulb-amazon-alexa",
@@ -115,7 +123,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "In the WiZ app, go to Settings > Integrations > Amazon Alexa > Link my account, then sign in with your Amazon account.",
-    "limitation": "WiZ bulbs only support 2.4GHz Wi-Fi, not 5GHz. Rooms and groups created in the WiZ app only support on/off and dimming through Alexa — recreate them as Alexa Groups for full color control."
+    "limitation": "WiZ bulbs only support 2.4GHz Wi-Fi, not 5GHz. Rooms and groups created in the WiZ app only support on/off and dimming through Alexa — recreate them as Alexa Groups for full color control.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "schlage-encode-smart-lock-amazon-alexa",
@@ -125,7 +134,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "Enable the Schlage skill in the Alexa app through your Schlage Home account.",
-    "limitation": "Alexa can lock the door and check status by default, but voice unlocking has to be turned on separately in the Alexa app — it's off by default for security."
+    "limitation": "Alexa can lock the door and check status by default, but voice unlocking has to be turned on separately in the Alexa app — it's off by default for security.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "lutron-caseta-dimmer-apple-homekit",
@@ -143,7 +153,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "Link your Wyze account in the Google Home app under 'Works with Google,' then add the camera to a room.",
-    "limitation": "Multiple Cam v4 owners report the camera showing as 'unavailable' in Google Home even after a successful link — a known, ongoing issue specific to this model. Even when working, Google Home only supports live view, not recorded clips, pan/tilt/zoom, or motion alerts."
+    "limitation": "Multiple Cam v4 owners report the camera showing as 'unavailable' in Google Home even after a successful link — a known, ongoing issue specific to this model. Even when working, Google Home only supports live view, not recorded clips, pan/tilt/zoom, or motion alerts.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "eufy-security-camera-apple-homekit",
@@ -161,7 +172,8 @@
     "connection": "Matter/Thread",
     "is_compatible": true,
     "setup_note": "Connects to Apple Home over Bluetooth by default — no hub needed for in-home control. The Matter module needed for full Matter support is sold separately.",
-    "limitation": "Standard Bluetooth connection won't work for remote/away-from-home control without an Apple Home Hub (HomePod mini or Apple TV). Full Matter functionality requires purchasing the separate Thread module."
+    "limitation": "Standard Bluetooth connection won't work for remote/away-from-home control without an Apple Home Hub (HomePod mini or Apple TV). Full Matter functionality requires purchasing the separate Thread module.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "switchbot-curtain-3-google-home",
@@ -187,7 +199,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "Enable the Ring skill in the Alexa app, then sign in with your Ring account to discover your camera.",
-    "limitation": "Live view, motion alerts, and two-way talk through Alexa are free. Arming/disarming modes and saved video history require a paid Ring Protect subscription."
+    "limitation": "Live view, motion alerts, and two-way talk through Alexa are free. Arming/disarming modes and saved video history require a paid Ring Protect subscription.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "blink-outdoor-4-google-home",
@@ -261,7 +274,8 @@
     "connection": "Bluetooth/Thread",
     "is_compatible": true,
     "setup_note": "Add it directly in the Apple Home app via Bluetooth — Home Key setup happens automatically afterward, adding a digital key to your iPhone's Wallet.",
-    "limitation": "Requires an Apple Home Hub (HomePod mini or Apple TV) for remote/away-from-home access — without one, the lock only responds when you're within Bluetooth range."
+    "limitation": "Requires an Apple Home Hub (HomePod mini or Apple TV) for remote/away-from-home access — without one, the lock only responds when you're within Bluetooth range.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "eufy-video-doorbell-e340-amazon-alexa",
@@ -286,8 +300,9 @@
     "brand": "Ultraloq",
     "connection": "WiFi",
     "is_compatible": true,
-    "setup_note": "In the Google Home app, link your Ultraloq account, then enable 'Unlock by voice' and set a 4-digit voice PIN for added security.",
-    "limitation": "This model has no Apple HomeKit support at all — if you ever add Apple devices to your smart home, this lock won't connect to Apple Home."
+    "setup_note": "Connect the lock to your home Wi-Fi in the Ultraloq app (this model has built-in Wi-Fi, so no separate bridge is needed), then link Ultraloq in the Google Home app.",
+    "limitation": "This model has no Apple HomeKit support. Only Ultraloq's Bolt Fingerprint (HomeKit version) works with Apple Home. Reviewers also note the lock doesn't support dual-band Wi-Fi.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "sengled-smart-bulb-amazon-echo",
@@ -321,7 +336,8 @@
     "connection": "Matter (Bridges IR devices)",
     "is_compatible": true,
     "setup_note": "In the SwitchBot app, learn your IR devices using Smart Matching or Select Manually (not the learn-button method), enable cloud services, then add the Hub 2 to Apple Home as a Matter device.",
-    "limitation": "Only a limited number of IR devices can be exposed to Apple Home at once, and control is basic — most remotes only get on/off, with AC units getting cooling, heating, and temperature. Devices learned with the manual learn-button method don't appear in Apple Home at all."
+    "limitation": "Only a limited number of IR devices can be exposed to Apple Home at once, and control is basic — most remotes only get on/off, with AC units getting cooling, heating, and temperature. Devices learned with the manual learn-button method don't appear in Apple Home at all.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "govee-smart-plug-samsung-smartthings",
@@ -373,13 +389,14 @@
   },
   {
     "slug": "august-smart-lock-pro-samsung-smartthings",
-    "device": "August Smart Lock Pro (4th Gen)",
+    "device": "August Smart Lock Pro (3rd Gen)",
     "hub": "Samsung SmartThings",
     "brand": "August",
     "connection": "Z-Wave/WiFi",
     "is_compatible": true,
-    "setup_note": "In the August app, go to Lock Settings > Z-Wave Settings > Add to Z-Wave Network, then start inclusion mode on your SmartThings hub within 30 seconds.",
-    "limitation": "Requires the optional Z-Wave module (August Connect Sense) to be installed on the lock — without it, the lock only works over Bluetooth and Wi-Fi, not SmartThings."
+    "setup_note": "Set the lock up in the August app first, then add it in SmartThings. August's guide offers two routes: Z-Wave directly to your SmartThings hub, or through the optional August Connect Wi-Fi bridge.",
+    "limitation": "Only the Smart Lock Pro (3rd gen) has Z-Wave built in. Other August locks, including the newer August Wi-Fi Smart Lock, don't. Some owners report SmartThings adding the lock as a generic device, so test lock and unlock after pairing; the Connect bridge route is the alternative.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "yale-assure-2-google-home",
@@ -389,7 +406,8 @@
     "connection": "WiFi/Bluetooth",
     "is_compatible": true,
     "setup_note": "Add the lock as a linked device in the Google Home app using your Yale Access account.",
-    "limitation": "Lock/unlock commands through the Google Home app have been widely reported as unreliable — test this pairing carefully before relying on it as your primary way to control the lock."
+    "limitation": "Lock/unlock commands through the Google Home app have been widely reported as unreliable — test this pairing carefully before relying on it as your primary way to control the lock.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "aqara-presence-sensor-fp2-apple-homekit",
@@ -407,7 +425,8 @@
     "connection": "WiFi",
     "is_compatible": true,
     "setup_note": "Enable the Ecobee skill in the Alexa app and sign in with your Ecobee account.",
-    "limitation": "This is a cloud-based connection, not Matter — it requires a working internet connection to respond to Alexa commands."
+    "limitation": "This is a cloud-based connection, not Matter — it requires a working internet connection to respond to Alexa commands.",
+    "last_checked": "October 2026"
   },
   {
     "slug": "lifx-clean-antibacterial-bulb-google-home",
