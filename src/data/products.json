@@ -6,9 +6,9 @@
     "brand": "Philips",
     "connection": "Zigbee/Matter",
     "is_compatible": true,
+    "via": "Hue Bridge (or a Thread border router)",
     "setup_note": "Two ways to connect: with a Hue Bridge (Hue app > Settings > Smart home & voice > Siri & Apple Home), or, for Matter-enabled bulbs only (Matter logo on the box), scan the bulb's Matter QR code in the Apple Home app.",
     "limitation": "Older Zigbee-only Hue bulbs still need a Hue Bridge. Matter-enabled bulbs connect over Thread and need a Thread border router such as a HomePod mini or Apple TV 4K. Direct pairing also skips some features the Bridge supports, such as Apple's adaptive lighting.",
-    "via": "Hue Bridge (or a Thread border router)",
     "last_checked": "December 2026"
   },
   {
@@ -46,8 +46,11 @@
     "device": "Ring Video Doorbell 4",
     "hub": "Apple Home",
     "brand": "Ring",
-    "connection": "Cloud (Needs Bridge)",
-    "is_compatible": false
+    "connection": "WiFi (no native Apple Home support)",
+    "is_compatible": false,
+    "setup_note": "There's no official way to add Ring to Apple Home. Some people use unofficial tools such as Homebridge, Scrypted or Home Assistant, which take technical setup.",
+    "limitation": "Ring doesn't support Apple Home or HomeKit, so Ring devices won't appear in the Home app or respond to Siri. Unofficial workarounds aren't supported by Ring and can be unreliable. Ring is built to work with Alexa.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "aqara-hub-m2-amazon-echo",
@@ -91,9 +94,9 @@
     "brand": "Arlo",
     "connection": "WiFi/SmartHub",
     "is_compatible": true,
+    "via": "Arlo SmartHub / Base Station",
     "setup_note": "Connect the camera to an Arlo SmartHub or Base Station first (not directly to your WiFi router), then scan the HomeKit setup code in the Apple Home app.",
     "limitation": "Apple Home won't work if the camera connects directly to WiFi — a compatible Arlo SmartHub or Base Station is required as a bridge, and some advanced features like activity zones still require the Arlo app.",
-    "via": "Arlo SmartHub / Base Station",
     "last_checked": "October 2026"
   },
   {
@@ -143,7 +146,11 @@
     "hub": "Apple Home",
     "brand": "Lutron",
     "connection": "Clear Connect",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Lutron Smart Bridge / Smart Hub",
+    "setup_note": "Add the dimmer in the Lutron app, then go to Settings > Integrations > Apple HomeKit and scan the HomeKit code on your Smart Bridge. Don't use Add Accessory in the Apple Home app; Lutron devices sync into Home automatically.",
+    "limitation": "Needs a 2nd-generation Lutron Smart Bridge (or the newer Smart Hub), sold separately. The dimmer works with its Pico remote without one, but not with Apple Home. Control away from home needs an Apple Home hub such as a HomePod or Apple TV.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "wyze-cam-v4-google-home",
@@ -162,7 +169,10 @@
     "hub": "Apple Home",
     "brand": "Eufy",
     "connection": "WiFi/HomeBase",
-    "is_compatible": false
+    "is_compatible": false,
+    "setup_note": "There's no way to add this camera to Apple Home. Eufy lists the eufyCam S330 (sold as eufyCam 3) as working with Alexa and Google Assistant.",
+    "limitation": "Eufy's product pages say the eufyCam S330 doesn't support Apple HomeKit. The newer eufyCam S3 Pro is Eufy's first eufyCam with HomeKit support, so check the exact model before you buy.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "yale-assure-lock-2-matter-apple-home",
@@ -207,8 +217,11 @@
     "device": "Blink Outdoor 4",
     "hub": "Google Home",
     "brand": "Blink",
-    "connection": "WiFi (Limited Features)",
-    "is_compatible": false
+    "connection": "WiFi (no native Google Home support)",
+    "is_compatible": false,
+    "setup_note": "There's no native way to add Blink to Google Home. Blink is built around Alexa. Some people link it to Google Assistant through IFTTT for basic automations.",
+    "limitation": "Blink doesn't officially support Google Home, and IFTTT workarounds can't show live video on a Nest Hub or in the Google Home app.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "nanoleaf-essentials-bulb-apple-homekit",
@@ -310,7 +323,10 @@
     "hub": "Amazon Alexa",
     "brand": "Sengled",
     "connection": "Zigbee",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Zigbee Sengled bulbs pair directly with an Alexa device that has a built-in Zigbee hub (check your Echo model's specs). Then ask Alexa to discover devices.",
+    "limitation": "Sengled's cloud-based Alexa skill, used by its Wi-Fi bulbs, was shut down in August 2025 after repeated service outages, so only the Zigbee route works. Sengled's own app and cloud have had outages, so keep the bulbs paired to a Zigbee hub rather than relying on its cloud.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "wyze-thermostat-apple-homekit",
@@ -318,7 +334,10 @@
     "hub": "Apple Home",
     "brand": "Wyze",
     "connection": "WiFi (Not Native)",
-    "is_compatible": false
+    "is_compatible": false,
+    "setup_note": "No setup is possible. Wyze hasn't released a direct Apple Home integration.",
+    "limitation": "Wyze has said it doesn't plan a direct HomeKit integration and hopes Matter will eventually cover it. We found no Apple Home support for the Wyze Smart Thermostat as of our last check.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "sonoff-mini-r4-google-home",
@@ -360,8 +379,11 @@
     "device": "Ring Floodlight Cam Wired Plus",
     "hub": "Apple Home",
     "brand": "Ring",
-    "connection": "Cloud (Needs Homebridge)",
-    "is_compatible": false
+    "connection": "WiFi (no native Apple Home support)",
+    "is_compatible": false,
+    "setup_note": "There's no official way to add Ring to Apple Home. Some people use unofficial tools such as Homebridge, Scrypted or Home Assistant, which take technical setup.",
+    "limitation": "Ring doesn't support Apple Home or HomeKit, so Ring devices won't appear in the Home app or respond to Siri. Unofficial workarounds aren't supported by Ring and can be unreliable. Ring is built to work with Alexa.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "lutron-aurora-smart-bulb-dimmer-amazon-alexa",
@@ -449,7 +471,10 @@
     "device": "Govee TV Backlight 3 Lite",
     "hub": "Apple Home",
     "brand": "Govee",
-    "connection": "WiFi (No Native Support)",
-    "is_compatible": false
+    "connection": "WiFi/Matter",
+    "is_compatible": true,
+    "setup_note": "Set the backlight up in the Govee Home app first, then add it to Apple Home as a Matter device.",
+    "limitation": "Govee added Matter and Apple Home support to this model through a firmware update after launch, so update it in the Govee app before pairing. Expect basic light control in Apple Home; advanced features such as screen color-matching are set in the Govee app.",
+    "last_checked": "December 2026"
   }
 ]
