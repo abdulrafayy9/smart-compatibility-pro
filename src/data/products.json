@@ -69,7 +69,10 @@
     "hub": "Google Home",
     "brand": "Nanoleaf",
     "connection": "WiFi/Thread/Matter",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Set the panels up in the Nanoleaf app first, then follow the app's prompts to add them to Google Home through Matter.",
+    "limitation": "Google Home controls Matter devices through a Google hub, such as a Nest Hub (2nd gen). Nanoleaf says Shapes panels on firmware 8.5.2 or newer can also act as a Thread border router for Thread devices such as the Essentials bulbs.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "sonos-era-100-apple-home",
@@ -229,7 +232,11 @@
     "hub": "Apple Home",
     "brand": "Nanoleaf",
     "connection": "Thread/Matter",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Thread border router (HomePod mini / Apple TV 4K)",
+    "setup_note": "Set the bulb up in the Nanoleaf app first, then add it to Apple Home through Matter by scanning or entering the Matter code the app gives you.",
+    "limitation": "This bulb works over Thread and Bluetooth only, not Wi-Fi. For Apple Home it needs a Thread border router such as a HomePod mini or an Apple TV 4K (Wi-Fi or Ethernet model, 2nd or 3rd gen); Nanoleaf panels can serve too. Without one it only works over short-range Bluetooth in the Nanoleaf app.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "tp-link-kasa-smart-plug-amazon-alexa",
@@ -261,7 +268,11 @@
     "hub": "Samsung SmartThings",
     "brand": "Aqara",
     "connection": "Thread/Matter",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Thread border router",
+    "setup_note": "Pair it as a Matter-over-Thread device in SmartThings. You need a SmartThings device that works as both a Matter controller and a Thread border router, such as the SmartThings Station.",
+    "limitation": "This is a Matter-over-Thread sensor, so it needs a Thread border router. Aqara says sensitivity and tamper settings are only in the Aqara Home app and need a Thread-capable Aqara hub such as the Hub M3. Battery life can vary with the border router, and connecting it to more than one Matter app may shorten it.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "govee-neon-rope-light-2-amazon-alexa",
@@ -372,7 +383,11 @@
     "hub": "Amazon Alexa",
     "brand": "Philips",
     "connection": "Zigbee/Bluetooth",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Philips Hue Bridge",
+    "setup_note": "Set the lightstrip up in the Hue app with a Hue Bridge, then link your Hue account to Alexa from the Alexa app.",
+    "limitation": "Philips' product pages list voice assistants, including Alexa, as needing a Hue Bridge for the Play gradient lightstrips. Without a Bridge you're limited to Bluetooth control in the Hue app. Some Play gradient TV strips also need a Hue Sync box to sync with your TV.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "ring-floodlight-cam-apple-homekit",
@@ -391,7 +406,11 @@
     "hub": "Amazon Alexa",
     "brand": "Lutron",
     "connection": "Zigbee",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Philips Hue Bridge",
+    "setup_note": "The Aurora is made for Philips Hue bulbs. Add it through the Hue app (Friends of Hue), then link Hue to Alexa. Alexa voice control covers the Hue lights it dims.",
+    "limitation": "Lutron says the Aurora integrates with the Philips Hue system, and that testing with other Zigbee 3.0 bulbs is still in progress. It doesn't work with Lutron Caseta, which uses a different radio. With a Hue Bridge one dimmer can control up to 50 bulbs; on its own, up to 12.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "eve-energy-smart-plug-google-home",
@@ -399,7 +418,11 @@
     "hub": "Google Home",
     "brand": "Eve",
     "connection": "Thread/Matter",
-    "is_compatible": true
+    "is_compatible": true,
+    "via": "Thread border router",
+    "setup_note": "Add it to Google Home as a Matter device by scanning the Matter code. You need a Google hub that doubles as a Thread border router.",
+    "limitation": "Eve Energy runs on Thread, so it needs a Matter controller with a Thread border router. For Google Home that means a Nest Hub (2nd gen), Nest Hub Max, Nest Wifi Pro or Google TV Streamer. Older units sold with HomeKit-only firmware need Eve's free Matter firmware update before Google Home can use them.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "tapo-c210-pan-tilt-camera-amazon-alexa",
