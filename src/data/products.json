@@ -202,7 +202,10 @@
     "hub": "Samsung SmartThings",
     "brand": "IKEA",
     "connection": "Zigbee",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Put the bulb in pairing mode near your SmartThings hub and add it as a Zigbee device. If SmartThings doesn't recognise the exact model, it may pair as a generic bulb.",
+    "limitation": "Needs a SmartThings hub with Zigbee, because the bulb doesn't connect over Wi-Fi. IKEA has announced it's discontinuing the original Trådfri bulb range in favour of Matter-over-Thread bulbs, so stock may be limited. IKEA says existing Zigbee products keep working.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "ring-stick-up-cam-amazon-alexa",
@@ -260,7 +263,10 @@
     "hub": "Google Home",
     "brand": "Reolink",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Add the camera to the Reolink app, turn on its smart home option there, then link Reolink in the Google Home app.",
+    "limitation": "Google Home shows live view only, and Reolink says continuous preview runs for a limited time (5 or 20 minutes, depending on the Google device). The Argus 4 Pro has no Apple HomeKit or Matter support.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "aqara-door-sensor-p2-samsung-smartthings",
@@ -315,7 +321,10 @@
     "hub": "Samsung SmartThings",
     "brand": "Shelly",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Set the Plus 1 up in the Shelly app first. Then either link Shelly in SmartThings (cloud-to-cloud, no hub needed) or, if you have a SmartThings hub, install the community-built Shelly Gen2/3 Edge driver and use Scan Nearby.",
+    "limitation": "The Plus 1 is a Gen 2 Shelly, so it doesn't use SmartThings' Matter support, which is the route for newer Gen 3 and Gen 4 models. The cloud link isn't offered in every region, and the Edge driver is community-made, not official. Users report SmartThings updates have occasionally broken it.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "ultraloq-u-bolt-pro-google-home",
@@ -356,7 +365,10 @@
     "hub": "Google Home",
     "brand": "SONOFF",
     "connection": "WiFi",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "If you have the Matter-enabled MINIR4M, scan the Matter QR code on the device or its quick guide in the Google Home app. You need a Google hub such as a Nest Hub or Nest Mini.",
+    "limitation": "SONOFF sells two versions, the standard MINIR4 and the Matter-enabled MINIR4M, and only the MINIR4M connects to Google Home through Matter. It needs a neutral wire. Over Matter you get basic on/off; extras like inching and detach relay stay in the eWeLink app.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "switchbot-hub-2-apple-homekit",
@@ -487,7 +499,10 @@
     "hub": "Apple Home",
     "brand": "Wemo",
     "connection": "Thread/Bluetooth",
-    "is_compatible": true
+    "is_compatible": true,
+    "setup_note": "Add it in the Apple Home app using its HomeKit setup code. It's Thread-based, so you need a Thread border router such as a HomePod mini or Apple TV 4K.",
+    "limitation": "Belkin ended Wemo's cloud services and app on January 31, 2026, including Alexa and Google Assistant. Belkin lists the Stage Smart Scene Controller (WSC010) as a Thread-based model that keeps working through Apple Home, so it's one of the few Wemo products unaffected.",
+    "last_checked": "December 2026"
   },
   {
     "slug": "govee-rgbic-tv-backlight-3-lite-apple-homekit",
